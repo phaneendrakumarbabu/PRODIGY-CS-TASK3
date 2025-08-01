@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Password Strength Checker</h1>
+            <p>Evaluate your password security and get detailed feedback</p>
+        </header>
+
+        <main>
+            <div class="password-input-section">
+                <div class="input-group">
+                    <label for="password">Enter your password:</label>
+                    <div class="password-field">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Type your password here..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="togglePassword" class="toggle-btn">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section" id="results" style="display: none;">
+                <div class="strength-indicator">
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">Enter a password</div>
+                </div>
+
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="scoreValue">0</span>
+                        <span class="score-max">/100</span>
+                    </div>
+                </div>
+
+                <div class="criteria-grid">
+                    <div class="criterion" id="lengthCriterion">
+                        <div class="criterion-icon">📏</div>
+                        <div class="criterion-content">
+                            <h3>Length</h3>
+                            <p id="lengthText">Minimum 8 characters</p>
+                        </div>
+                        <div class="criterion-status" id="lengthStatus"></div>
+                    </div>
+
+                    <div class="criterion" id="uppercaseCriterion">
+                        <div class="criterion-icon">🔠</div>
+                        <div class="criterion-content">
+                            <h3>Uppercase</h3>
+                            <p id="uppercaseText">A-Z letters</p>
+                        </div>
+                        <div class="criterion-status" id="uppercaseStatus"></div>
+                    </div>
+
+                    <div class="criterion" id="lowercaseCriterion">
+                        <div class="criterion-icon">🔡</div>
+                        <div class="criterion-content">
+                            <h3>Lowercase</h3>
+                            <p id="lowercaseText">a-z letters</p>
+                        </div>
+                        <div class="criterion-status" id="lowercaseStatus"></div>
+                    </div>
+
+                    <div class="criterion" id="numbersCriterion">
+                        <div class="criterion-icon">🔢</div>
+                        <div class="criterion-content">
+                            <h3>Numbers</h3>
+                            <p id="numbersText">0-9 digits</p>
+                        </div>
+                        <div class="criterion-status" id="numbersStatus"></div>
+                    </div>
+
+                    <div class="criterion" id="specialCriterion">
+                        <div class="criterion-icon">⚡</div>
+                        <div class="criterion-content">
+                            <h3>Special Characters</h3>
+                            <p id="specialText">!@#$%^&* etc.</p>
+                        </div>
+                        <div class="criterion-status" id="specialStatus"></div>
+                    </div>
+                </div>
+
+                <div class="feedback-section">
+                    <h3>💡 Suggestions</h3>
+                    <ul id="suggestionsList"></ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>ℹ️ How it works</h3>
+                <p>This tool evaluates your password based on:</p>
+                <ul>
+                    <li><strong>Length:</strong> Minimum 8 characters (longer is better)</li>
+                    <li><strong>Character variety:</strong> Mix of uppercase, lowercase, numbers, and symbols</li>
+                    <li><strong>Complexity:</strong> The more diverse your password, the stronger it is</li>
+                </ul>
+                <div class="security-note">
+                    <p>🔒 <strong>Security Note:</strong> This tool runs entirely in your browser. Your password is never sent to any server.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
